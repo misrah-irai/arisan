@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arisan">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan Arisan</title>
+<meta name="claude:search" content="Buku arisan mingguan berbentuk tabel. Baris berisi nama peserta, kolom berisi minggu beserta nama penerima tiap minggu, dan admin mencentang kotak jika peserta sudah bayar. Daftar bisa diimpor dari Excel. Tampilan hijau bersih seperti buku kas arisan.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7f5;--card:#fff;--tx:#1b2a22;--mut:#6a7b72;--br:#cfdcd4;--pri:#15803d;--pri2:#dcfce7;--warn:#b45309;--hero:#15803d;--on:#fff;--cw:#fef9c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--tx:#e8f1ec;--mut:#92a79b;--br:#2f4237;--pri:#4ade80;--pri2:#14301f;--warn:#fbbf24;--hero:#166534;--on:#052e16;--cw:#2a2a12}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#18231d;--tx:#e8f1ec;--mut:#92a79b;--br:#2f4237;--pri:#4ade80;--pri2:#14301f;--warn:#fbbf24;--hero:#166534;--on:#052e16;--cw:#2a2a12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px;margin-bottom:14px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:10px 12px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{font:inherit;border:0;border-radius:10px;padding:11px 16px;background:var(--pri);color:var(--on);font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--br);font-weight:500}
+button.w{background:var(--warn);color:#fff}
+.full{width:100%;margin-top:14px}
+.hero{background:var(--hero);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.hero small{display:block;opacity:.85;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hero .nm{font-size:32px;font-weight:800;line-height:1.15;margin:4px 0;word-break:break-word}
+.hero .dt{font-size:14px;opacity:.95}
+.tw{overflow-x:auto;border:1px solid var(--br);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--br);padding:6px 8px;text-align:center;white-space:nowrap}
+thead th{background:var(--pri2);vertical-align:top;min-width:78px}
+thead th small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+thead th b{display:block;color:var(--pri);font-size:13px;margin-top:2px}
+th.s{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;min-width:118px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+thead th.s{background:var(--pri2);z-index:2}
+td input{width:24px;height:24px;accent-color:var(--pri);vertical-align:middle}
+td.p{background:var(--pri2)}
+td.r{outline:2px solid var(--pri);outline-offset:-2px}
+.cw{background:var(--cw)}thead th.cw{background:var(--cw)}
+tfoot td,tfoot th{background:var(--bg);font-weight:600;font-size:13px}
+th.s small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.hide{display:none}.note{font-size:13px;color:var(--mut)}
+.file{display:block;border:2px dashed var(--br);border-radius:12px;padding:14px;text-align:center;color:var(--mut);cursor:pointer}
+.file input{display:none}
+:root{--paper:#fffdf3;--rule:#bcd0e6;--mg:#e11d48}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c2620;--rule:#364a3d;--mg:#fb7185}}
+:root[data-theme="dark"]{--paper:#1c2620;--rule:#364a3d;--mg:#fb7185}
+.tw{background:var(--paper);border:2px solid var(--br);border-left:8px solid var(--pri)}
+table{font-family:Georgia,"Times New Roman",serif}
+th,td{border:1px solid var(--rule);padding:8px}
+thead th,thead th.s,th.s{background:var(--paper)}
+th.s{border-right:2px solid var(--mg)}
+thead th{border-bottom:2px solid var(--mg)}
+td.p{background:var(--pri2)}
+td input{width:26px;height:26px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="ttl">Catatan Arisan</h1>
+<p class="sub" id="sub">Masukkan daftar urutan penerima, lalu catat siapa yang sudah bayar.</p>
+
+<div id="setup" class="card">
+  <h2>Pengaturan arisan</h2>
+  <label class="f">Nama arisan</label><input type="text" id="nm" value="Arisan">
+  <div class="row">
+    <div><label class="f">Iuran per orang (Rp)</label><input id="amt" type="number" inputmode="numeric" value="50000"></div>
+    <div><label class="f">Minggu pertama</label><input id="st" type="date"></div>
+  </div>
+  <label class="f">Daftar urutan penerima</label>
+  <label class="file">Pilih file Excel atau CSV (.xlsx, .xls, .csv)<input type="file" id="fi" accept=".xlsx,.xls,.csv"></label>
+  <p class="note" id="imsg">Atau tempel daftar di bawah, satu nama per baris. Baris pertama jadi penerima minggu 1, dan seterusnya.</p>
+  <textarea id="mem" placeholder="Siti&#10;Budi&#10;Ani"></textarea>
+  <button class="full" id="go">Terapkan daftar</button>
+  <p class="note" id="err" style="color:var(--warn)"></p>
+</div>
+
+<div id="main" class="hide">
+  <p class="note" id="sync" style="text-align:center"></p>
+  <div class="hero" id="hero"></div>
+  <button class="g full" id="edit" style="margin:0 0 14px">Atur daftar peserta / impor Excel</button>
+  <div class="card" style="padding:10px">
+    <h2 style="padding:6px 6px 0">Buku arisan</h2>
+    <div class="tw" id="tw"><table id="tbl"></table></div>
+    <p class="note" style="padding:0 6px">Centang kotak jika sudah bayar. Kotak berbingkai tebal menandai giliran peserta itu menerima. Kolom kuning adalah minggu ini.</p>
+  </div>
+  <div class="card">
+    <button class="g full" id="reset" style="margin-top:0">Kosongkan semua centang</button>
+    <div id="cf" class="hide" style="margin-top:12px">
+      <p class="note">Semua centang pembayaran akan dikosongkan. Lanjut?</p>
+      <div class="row"><button class="w" id="yes">Ya, kosongkan</button><button class="g" id="no">Batal</button></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var KEY="arisan-v2",S=null;
+var $=function(i){return document.getElementById(i)};
+var rp=function(n){return "Rp"+Number(n).toLocaleString("id-ID")};
+var firebaseConfig={
+  apiKey:"AIzaSyBDKfH2qEeqnt9cJFx7eb3XmHoO-RaKeIM",
+  authDomain:"daftarhadirguru-78398.firebaseapp.com",
+  databaseURL:"https://daftarhadirguru-78398-default-rtdb.firebaseio.com",
+  projectId:"daftarhadirguru-78398",
+  storageBucket:"daftarhadirguru-78398.firebasestorage.app",
+  messagingSenderId:"752343372469",
+  appId:"1:752343372469:web:2ab71e2c11f6ba4971a4fc",
+  measurementId:"G-GSPNKXN7JY"
+};
+var REF=null;
+try{firebase.initializeApp(firebaseConfig);REF=firebase.database().ref("arisan/utama")}catch(e){}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(REF&&S&&!S.demo)REF.set(S).catch(function(){$("sync").textContent="Gagal menyimpan ke Firebase. Cek koneksi atau aturan database."});
+}
+function listen(){
+  if(!REF){$("sync").textContent="Mode lokal: Firebase tidak terhubung.";return}
+  REF.on("value",function(s){
+    var v=s.val();
+    if(v&&v.order){
+      v.order=Object.values(v.order);v.paid=v.paid||{};S=v;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      if($("setup").classList.contains("hide"))render();
+    }else if(S&&!S.demo){REF.set(S)}
+    $("sync").textContent="Tersinkron dengan Firebase";
+  },function(){$("sync").textContent="Firebase menolak akses. Periksa aturan database."});
+}
+function load(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}}
+function ymd(d){var z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
+function wkDate(i){var d=new Date(S.start+"T00:00:00");d.setDate(d.getDate()+7*i);return d}
+function fmt(d){return d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function sh(d){return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function curWeek(){var t=new Date();t.setHours(0,0,0,0);var n=-1;for(var i=0;i<S.order.length;i++){if(wkDate(i)<=t)n=i}return n}
+function show(v){$("main").classList.remove("hide");$("setup").classList.toggle("hide",v!=="setup")}
+function isPaid(w,m){return !!S.paid[w+"|"+m]}
+function wkCount(w){var c=0;for(var m=0;m<S.order.length;m++)if(isPaid(w,m))c++;return c}
+
+function render(){
+  var N=S.order.length,cw=curWeek(),sx=$("tw").scrollLeft;
+  $("ttl").textContent=S.name;
+  $("sub").textContent=N+" peserta · iuran "+rp(S.amount)+" · pot "+rp(S.amount*N)+" per minggu";
+  show("main");
+  var hi=Math.max(cw,0),lab=cw<0?"Mulai "+fmt(wkDate(0))+" · minggu 1 yang dapat":"Minggu ke-"+(cw+1)+" · "+fmt(wkDate(cw))+" · yang dapat";
+  $("hero").innerHTML='<small>'+lab+'</small><div class="nm">'+esc(S.order[hi])+'</div><div class="dt">Pot '+rp(S.amount*N)+' · terkumpul '+rp(wkCount(hi)*S.amount)+' ('+wkCount(hi)+' dari '+N+' sudah bayar)</div>';
+  var h='<thead><tr><th class="s">Peserta</th>';
+  for(var w=0;w<N;w++)h+='<th class="'+(w===cw?'cw':'')+'">Mgg '+(w+1)+'<small>'+sh(wkDate(w))+'</small><b>'+esc(S.order[w])+'</b></th>';
+  h+='</tr></thead><tbody>';
+  for(var m=0;m<N;m++){
+    h+='<tr><th class="s">'+(m+1)+'. '+esc(S.order[m])+'<small>dapat minggu '+(m+1)+'</small></th>';
+    for(var w=0;w<N;w++)h+='<td class="'+(isPaid(w,m)?'p ':'')+(w===m?'r ':'')+(w===cw&&!isPaid(w,m)?'cw':'')+'"><input type="checkbox" data-w="'+w+'" data-m="'+m+'"'+(isPaid(w,m)?' checked':'')+'></td>';
+    h+='</tr>';
+  }
+  h+='</tbody><tfoot><tr><th class="s">Sudah bayar</th>';
+  for(var w=0;w<N;w++)h+='<td>'+wkCount(w)+'/'+N+'</td>';
+  h+='</tr></tfoot>';
+  $("tbl").innerHTML=h;
+  if(S.demo)$("hero").insertAdjacentHTML("afterbegin",'<small style="background:rgba(255,255,255,.2);border-radius:8px;padding:4px 8px;margin-bottom:10px">Contoh tampilan. Tekan Atur daftar untuk memasukkan nama asli.</small>');
+  $("tw").scrollLeft=sx;
+}
+
+$("tbl").onchange=function(e){
+  var t=e.target,w=t.dataset.w,m=t.dataset.m;if(w===undefined)return;
+  if(t.checked)S.paid[w+"|"+m]=true;else delete S.paid[w+"|"+m];
+  save();render();
+};
+$("fi").onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  if(typeof XLSX==="undefined"){$("imsg").textContent="Pembaca Excel gagal dimuat. Tempel daftar nama secara manual di bawah.";return}
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var wb=XLSX.read(r.result,{type:"array"});
+      var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+      var hr=-1,col=-1,oc=-1,out=[],i,j,v;
+      for(i=0;i<rows.length&&hr<0;i++)for(j=0;j<rows[i].length;j++)if(/^(nama|name|peserta|anggota)/i.test(String(rows[i][j]).trim())){hr=i;col=j;break}
+      if(hr>=0){
+        for(j=0;j<rows[hr].length;j++)if(/^(urut|urutan|giliran|minggu|no)/i.test(String(rows[hr][j]).trim())){oc=j;break}
+        for(i=hr+1;i<rows.length;i++){v=String(rows[i][col]).trim();if(v)out.push({n:v,o:oc>=0?parseFloat(rows[i][oc]):NaN,i:i})}
+        if(oc>=0&&out.every(function(x){return isFinite(x.o)}))out.sort(function(a,b){return a.o-b.o||a.i-b.i});
+      }else{
+        for(i=0;i<rows.length;i++)for(j=0;j<rows[i].length;j++){v=String(rows[i][j]).trim();if(v&&isNaN(Number(v))){out.push({n:v});break}}
+      }
+      $("mem").value=out.map(function(x){return x.n}).join("\n");
+      $("imsg").textContent=out.length+" nama terbaca dari "+f.name+". Periksa urutannya di bawah, boleh diedit.";
+    }catch(err){$("imsg").textContent="File tidak bisa dibaca. Tempel daftar nama secara manual di bawah."}
+  };
+  r.readAsArrayBuffer(f);
+};
+$("go").onclick=function(){
+  var ns=$("mem").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),amt=parseInt($("amt").value,10);
+  if(ns.length<2){$("err").textContent="Isi minimal 2 nama peserta.";return}
+  if(ns.some(function(v,i){return ns.indexOf(v)!==i})){$("err").textContent="Ada nama ganda. Beri tambahan, misalnya Siti A dan Siti B.";return}
+  if(!(amt>0)||!$("st").value){$("err").textContent="Lengkapi iuran dan tanggal mulai.";return}
+  $("err").textContent="";
+  var keep={};if(S&&!S.demo)Object.keys(S.paid).forEach(function(k){var p=k.split("|");if(+p[0]<ns.length&&+p[1]<ns.length)keep[k]=true});
+  S={name:$("nm").value.trim()||"Arisan",amount:amt,start:$("st").value,order:ns,paid:keep};
+  save();render();
+};
+$("reset").onclick=function(){$("cf").classList.remove("hide")};
+$("no").onclick=function(){$("cf").classList.add("hide")};
+$("yes").onclick=function(){
+  S.paid={};save();$("cf").classList.add("hide");render();
+};
+
+(function(){
+  var t=new Date();t.setDate(t.getDate()+1);$("st").value=ymd(t);
+  S=load();
+  if(!(S&&S.order)){var d=[];for(var i=1;i<=10;i++)d.push("Peserta "+i);S={name:"Arisan",amount:50000,start:$("st").value,order:d,paid:{},demo:true}}
+  $("edit").onclick=function(){$("nm").value=S.name;$("amt").value=S.amount;$("st").value=S.start;$("mem").value=S.demo?"":S.order.join("\n");$("setup").classList.toggle("hide");window.scrollTo(0,0)};
+  render();
+  listen();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
